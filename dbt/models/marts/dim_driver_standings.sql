@@ -59,7 +59,32 @@ select
     ds.avg_points_per_race,
     ds.podium_percentage,
     ds.dnf_percentage,
-    ds.best_fastest_lap_ms
+    ds.best_fastest_lap_ms,
+    'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2023Drivers/'
+    || case d.full_name
+        when 'Max Verstappen' then 'maxver01'
+        when 'Sergio Perez' then 'serper01'
+        when 'Lewis Hamilton' then 'lewham01'
+        when 'George Russell' then 'georus01'
+        when 'Charles Leclerc' then 'chalec01'
+        when 'Carlos Sainz' then 'carsai01'
+        when 'Lando Norris' then 'lannor01'
+        when 'Oscar Piastri' then 'oscpia01'
+        when 'Fernando Alonso' then 'feralo01'
+        when 'Lance Stroll' then 'lanstr01'
+        when 'Pierre Gasly' then 'piegas01'
+        when 'Esteban Ocon' then 'estoco01'
+        when 'Alexander Albon' then 'alealb01'
+        when 'Logan Sargeant' then 'logsar01'
+        when 'Yuki Tsunoda' then 'yuktsu01'
+        when 'Daniel Ricciardo' then 'danric01'
+        when 'Valtteri Bottas' then 'valbot01'
+        when 'Guanyu Zhou' then 'guazho01'
+        when 'Kevin Magnussen' then 'kevmag01'
+        when 'Nico Hulkenberg' then 'nichul01'
+        else 'unknown'
+    end
+    || '.png.transform/1col/image.png' as driver_image_url
 from driver_stats ds
 left join drivers d on ds.driver_id = d.driver_id
 left join constructors c on d.constructor_id = c.constructor_id

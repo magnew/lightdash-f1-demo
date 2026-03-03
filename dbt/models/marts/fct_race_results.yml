@@ -4,266 +4,727 @@ models:
   - name: fct_race_results
     description: "Enriched race results combining race, driver, constructor, circuit, qualifying, and pit stop data"
     meta:
+      label: "Race Results"
+      order_fields_by: "label"
+      group_label: "Race Weekend"
+
+      ai_hint:
+        - "Primary fact table for all race result analysis"
+        - "Each row is one driver's result in one race"
+        - "Use race_date for time-series trends across the season"
+        - "Join to stg_circuits for map visualizations"
+        - "Use driver_name and constructor_name for grouping performance"
+
+      default_time_dimension:
+        field: race_date
+        interval: DAY
+
+      group_details:
+        race:
+          label: "Race Info"
+          description: "Race event details - round, date, circuit"
+        circuit:
+          label: "Circuit"
+          description: "Track details - location, type, length"
+        driver:
+          label: "Driver"
+          description: "Driver information - name, number, nationality"
+        constructor:
+          label: "Constructor"
+          description: "Team and engine details"
+        performance:
+          label: "Performance"
+          description: "Finishing positions, points, and status"
+        qualifying:
+          label: "Qualifying"
+          description: "Qualifying session times and results"
+        pit_stops:
+          label: "Pit Stops"
+          description: "Pit stop counts and timing"
+
       joins:
         - join: stg_circuits
           sql_on: "${fct_race_results.circuit_id} = ${stg_circuits.circuit_id}"
+
+      metrics:
+        race_count:
+          type: count_distinct
+          sql: "${TABLE}.race_id"
+          label: "Races"
+          description: "Number of distinct races"
+          groups:
+            - "Volume"
+
+        driver_count:
+          type: count_distinct
+          sql: "${TABLE}.driver_id"
+          label: "Drivers"
+          description: "Number of distinct drivers"
+          groups:
+            - "Volume"
+
+        result_count:
+          type: count
+          sql: "${TABLE}.result_id"
+          label: "Results"
+          description: "Total number of race entries"
+          groups:
+            - "Volume"
+
+        win_rate:
+          type: number
+          sql: "SUM(CAST(${TABLE}.is_winner AS INTEGER))::float * 100 / NULLIF(COUNT(*), 0)"
+          label: "Win Rate %"
+          description: "Percentage of entries resulting in a win"
+          round: 1
+          groups:
+            - "Rates"
+
+        podium_rate:
+          type: number
+          sql: "SUM(CAST(${TABLE}.is_podium AS INTEGER))::float * 100 / NULLIF(COUNT(*), 0)"
+          label: "Podium Rate %"
+          description: "Percentage of entries finishing on the podium"
+          round: 1
+          groups:
+            - "Rates"
+
+        points_scoring_rate:
+          type: number
+          sql: "SUM(CAST(${TABLE}.is_points_finish AS INTEGER))::float * 100 / NULLIF(COUNT(*), 0)"
+          label: "Points Finish Rate %"
+          description: "Percentage of entries finishing in the points"
+          round: 1
+          groups:
+            - "Rates"
+
+        dnf_rate:
+          type: number
+          sql: "SUM(CAST(${TABLE}.is_dnf AS INTEGER))::float * 100 / NULLIF(COUNT(*), 0)"
+          label: "DNF Rate %"
+          description: "Percentage of entries resulting in a DNF"
+          round: 1
+          groups:
+            - "Rates"
+
+        avg_qualifying_time_ms:
+          type: average
+          sql: "${TABLE}.best_qualifying_time_ms"
+          label: "Avg Qualifying Time (ms)"
+          round: 0
+          groups:
+            - "Qualifying"
+
+        avg_gap_to_leader_ms:
+          type: average
+          sql: "${TABLE}.gap_to_leader_ms"
+          label: "Avg Gap to Leader (ms)"
+          round: 0
+          groups:
+            - "Performance"
+
     columns:
+      # ──── Race Info ────
       - name: result_id
         description: "Unique result identifier"
         tests:
           - unique
           - not_null
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
       - name: race_id
         description: "Race identifier"
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
       - name: season
         description: "Season year"
         meta:
           dimension:
             type: number
+            label: "Season"
+            groups:
+              - "Race Info"
+
       - name: round
         description: "Round number in season"
         meta:
           dimension:
             type: number
+            label: "Round"
+            groups:
+              - "Race Info"
+
       - name: race_name
         description: "Official Grand Prix name"
+        meta:
+          dimension:
+            type: string
+            label: "Grand Prix"
+            groups:
+              - "Race Info"
+
       - name: race_date
         description: "Date of the race"
         meta:
           dimension:
             type: date
+            label: "Race Date"
+            time_intervals:
+              - RAW
+              - MONTH
+              - QUARTER
+              - YEAR
+            groups:
+              - "Race Info"
+
       - name: total_laps
         description: "Total laps in the race"
         meta:
           dimension:
             type: number
+            label: "Total Laps"
+            groups:
+              - "Race Info"
+
+      # ──── Circuit ────
       - name: circuit_id
         description: "Circuit identifier"
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
       - name: circuit_name
         description: "Name of the circuit"
+        meta:
+          dimension:
+            type: string
+            label: "Circuit"
+            groups:
+              - "Circuit"
+
       - name: city
         description: "City of the circuit"
+        meta:
+          dimension:
+            type: string
+            label: "City"
+            groups:
+              - "Circuit"
+
       - name: country
         description: "Country of the circuit"
+        meta:
+          dimension:
+            type: string
+            label: "Country"
+            groups:
+              - "Circuit"
+
       - name: latitude
         description: "Circuit latitude for map visualization"
         meta:
           dimension:
             type: number
+            label: "Latitude"
+            hidden: true
+            groups:
+              - "Circuit"
+
       - name: longitude
         description: "Circuit longitude for map visualization"
         meta:
           dimension:
             type: number
+            label: "Longitude"
+            hidden: true
+            groups:
+              - "Circuit"
+
       - name: circuit_length_km
         description: "Circuit length in kilometers"
         meta:
           dimension:
             type: number
+            label: "Circuit Length (km)"
+            format: "km"
+            groups:
+              - "Circuit"
+
       - name: circuit_type
         description: "Type of circuit (permanent or street)"
+        meta:
+          dimension:
+            type: string
+            label: "Circuit Type"
+            groups:
+              - "Circuit"
+            colors:
+              "permanent": "#3b82f6"
+              "street": "#f97316"
+
+      # ──── Driver ────
       - name: driver_id
         description: "Driver identifier"
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
       - name: driver_name
         description: "Full name of the driver"
+        meta:
+          dimension:
+            type: string
+            label: "Driver"
+            groups:
+              - "Driver"
+
       - name: driver_nationality
         description: "Driver's nationality"
+        meta:
+          dimension:
+            type: string
+            label: "Nationality"
+            groups:
+              - "Driver"
+
       - name: driver_number
         description: "Driver's racing number"
         meta:
           dimension:
             type: number
+            label: "Car Number"
+            format: "id"
+            groups:
+              - "Driver"
+
       - name: driver_age
         description: "Driver's age"
         meta:
           dimension:
             type: number
+            label: "Age"
+            groups:
+              - "Driver"
+
+      # ──── Constructor ────
       - name: constructor_id
         description: "Constructor identifier"
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
       - name: constructor_name
         description: "Team name"
+        meta:
+          dimension:
+            type: string
+            label: "Team"
+            groups:
+              - "Constructor"
+
       - name: constructor_nationality
         description: "Team's nationality"
+        meta:
+          dimension:
+            type: string
+            label: "Team Nationality"
+            groups:
+              - "Constructor"
+
       - name: engine_manufacturer
         description: "Engine supplier"
+        meta:
+          dimension:
+            type: string
+            label: "Engine"
+            groups:
+              - "Constructor"
+
+      # ──── Performance ────
       - name: grid_position
         description: "Starting grid position"
         meta:
           dimension:
             type: number
+            label: "Grid Position"
+            groups:
+              - "Performance"
           metrics:
             average_grid_position:
               type: average
               label: "Avg Grid Position"
+              description: "Average starting position - lower is better"
               round: 1
+              groups:
+                - "Performance"
+
       - name: finish_position
         description: "Finishing position"
         meta:
           dimension:
             type: number
+            label: "Finish Position"
+            groups:
+              - "Performance"
           metrics:
             average_finish_position:
               type: average
               label: "Avg Finish Position"
+              description: "Average finishing position - lower is better"
               round: 1
+              groups:
+                - "Performance"
             best_finish:
               type: min
               label: "Best Finish"
+              description: "Best finishing position achieved"
+              groups:
+                - "Performance"
+            worst_finish:
+              type: max
+              label: "Worst Finish"
+              description: "Worst finishing position achieved"
+              groups:
+                - "Performance"
+
       - name: points
         description: "Championship points scored"
         meta:
           dimension:
             type: number
+            label: "Points"
+            groups:
+              - "Performance"
           metrics:
             total_points:
               type: sum
               label: "Total Points"
+              description: "Sum of all championship points"
+              groups:
+                - "Performance"
             average_points:
               type: average
               label: "Avg Points per Race"
               round: 1
+              groups:
+                - "Performance"
+            max_points:
+              type: max
+              label: "Max Points (Single Race)"
+              groups:
+                - "Performance"
+
       - name: status
         description: "Race finish status"
+        meta:
+          dimension:
+            type: string
+            label: "Status"
+            groups:
+              - "Performance"
+            colors:
+              "Finished": "#22c55e"
+              "DNF": "#ef4444"
+              "+1 Lap": "#f59e0b"
+              "+2 Laps": "#f97316"
+
       - name: laps_completed
         description: "Number of laps completed"
         meta:
           dimension:
             type: number
+            label: "Laps Completed"
+            groups:
+              - "Performance"
           metrics:
             total_laps_completed:
               type: sum
               label: "Total Laps Completed"
+              groups:
+                - "Volume"
+
       - name: fastest_lap_time_ms
         description: "Fastest lap time in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Performance"
           metrics:
             best_fastest_lap:
               type: min
               label: "Best Fastest Lap (ms)"
+              description: "Fastest single lap recorded"
+              groups:
+                - "Performance"
+            avg_fastest_lap:
+              type: average
+              label: "Avg Fastest Lap (ms)"
+              round: 0
+              groups:
+                - "Performance"
+
       - name: fastest_lap_time_formatted
         description: "Fastest lap time as M:SS.mmm"
+        meta:
+          dimension:
+            type: string
+            label: "Fastest Lap"
+            groups:
+              - "Performance"
+
       - name: gap_to_leader_ms
         description: "Gap to the race leader in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Performance"
+
       - name: gap_display
         description: "Human-readable gap to leader"
+        meta:
+          dimension:
+            type: string
+            label: "Gap to Leader"
+            groups:
+              - "Performance"
+
       - name: is_winner
         description: "Whether the driver won the race"
         meta:
           dimension:
             type: boolean
+            label: "Race Winner?"
+            groups:
+              - "Performance"
           metrics:
             total_wins:
               type: sum
+              sql: "CAST(${TABLE}.is_winner AS INTEGER)"
               label: "Wins"
+              description: "Total number of race wins"
+              groups:
+                - "Performance"
+
       - name: is_podium
         description: "Whether the driver finished on the podium (P1-P3)"
         meta:
           dimension:
             type: boolean
+            label: "Podium?"
+            groups:
+              - "Performance"
           metrics:
             total_podiums:
               type: sum
+              sql: "CAST(${TABLE}.is_podium AS INTEGER)"
               label: "Podiums"
+              description: "Total number of podium finishes (top 3)"
+              groups:
+                - "Performance"
+
       - name: is_points_finish
         description: "Whether the driver finished in points (P1-P10)"
         meta:
           dimension:
             type: boolean
+            label: "Points Finish?"
+            groups:
+              - "Performance"
           metrics:
             total_points_finishes:
               type: sum
+              sql: "CAST(${TABLE}.is_points_finish AS INTEGER)"
               label: "Points Finishes"
+              description: "Total entries finishing in the points (top 10)"
+              groups:
+                - "Performance"
+
       - name: is_dnf
         description: "Whether the driver did not finish"
         meta:
           dimension:
             type: boolean
+            label: "DNF?"
+            groups:
+              - "Performance"
           metrics:
             total_dnfs:
               type: sum
+              sql: "CAST(${TABLE}.is_dnf AS INTEGER)"
               label: "DNFs"
+              description: "Total number of retirements"
+              groups:
+                - "Performance"
+
       - name: positions_gained
         description: "Positions gained from grid to finish (positive = gained, negative = lost)"
         meta:
           dimension:
             type: number
+            label: "Positions Gained/Lost"
+            groups:
+              - "Performance"
           metrics:
             avg_positions_gained:
               type: average
               label: "Avg Positions Gained"
+              description: "Average positions gained per race (positive = improvement)"
               round: 1
+              groups:
+                - "Performance"
+            max_positions_gained:
+              type: max
+              label: "Most Positions Gained"
+              groups:
+                - "Performance"
+
+      # ──── Qualifying ────
       - name: q1_time_ms
         description: "Q1 qualifying time in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Qualifying"
+
       - name: q2_time_ms
         description: "Q2 qualifying time in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Qualifying"
+
       - name: q3_time_ms
         description: "Q3 qualifying time in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Qualifying"
+
       - name: best_qualifying_time_ms
         description: "Best qualifying lap time"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Qualifying"
+
       - name: qualifying_session
-        description: "Session in which driver was eliminated (Q1/Q2/Q3)"
+        description: "Highest qualifying session reached (Q1/Q2/Q3)"
+        meta:
+          dimension:
+            type: string
+            label: "Qualifying Session"
+            groups:
+              - "Qualifying"
+            colors:
+              "Q3": "#22c55e"
+              "Q2": "#f59e0b"
+              "Q1": "#ef4444"
+
+      # ──── Pit Stops ────
       - name: num_pit_stops
         description: "Number of pit stops in the race"
         meta:
           dimension:
             type: number
+            label: "Pit Stops"
+            groups:
+              - "Pit Stops"
           metrics:
             avg_pit_stops:
               type: average
               label: "Avg Pit Stops per Race"
               round: 1
+              groups:
+                - "Pit Stops"
+            total_pit_stops:
+              type: sum
+              label: "Total Pit Stops"
+              groups:
+                - "Pit Stops"
+
       - name: total_pit_time_ms
         description: "Total time spent in pit lane in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Pit Stops"
+          metrics:
+            avg_total_pit_time:
+              type: average
+              label: "Avg Total Pit Time (ms)"
+              round: 0
+              groups:
+                - "Pit Stops"
+
       - name: fastest_pit_stop_ms
         description: "Fastest individual pit stop in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Pit Stops"
           metrics:
             best_pit_stop:
               type: min
               label: "Best Pit Stop (ms)"
+              description: "Fastest single pit stop recorded"
+              groups:
+                - "Pit Stops"
+
       - name: slowest_pit_stop_ms
         description: "Slowest individual pit stop in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Pit Stops"
+          metrics:
+            worst_pit_stop:
+              type: max
+              label: "Worst Pit Stop (ms)"
+              groups:
+                - "Pit Stops"
+
       - name: distance_completed_km
         description: "Total distance completed in km"
         meta:
           dimension:
             type: number
+            label: "Distance (km)"
+            format: "km"
+            round: 1
+            groups:
+              - "Performance"
           metrics:
             total_distance_km:
               type: sum
               label: "Total Distance (km)"
-              round: 1
+              format: "km"
+              round: 0
+              groups:
+                - "Volume"

@@ -3,90 +3,274 @@ version: 2
 models:
   - name: fct_pit_stop_analysis
     description: "Detailed pit stop analysis with driver, team, and race context"
+    meta:
+      label: "Pit Stop Analysis"
+      order_fields_by: "label"
+      group_label: "Race Weekend"
+
+      ai_hint:
+        - "One row per individual pit stop event"
+        - "Use for pit stop performance comparisons between drivers and teams"
+        - "pit_stop_category classifies stops as Fast/Normal/Slow/Disaster"
+        - "race_progress_pct shows when in the race the stop occurred (strategy analysis)"
+
+      group_details:
+        race:
+          label: "Race Info"
+          description: "Race and circuit details"
+        driver:
+          label: "Driver & Team"
+          description: "Driver and constructor information"
+        pit_stop:
+          label: "Pit Stop Details"
+          description: "Stop timing, duration, and classification"
+
+      metrics:
+        pit_stop_count:
+          type: count
+          sql: "${TABLE}.pit_stop_id"
+          label: "Total Pit Stops"
+          description: "Total number of pit stops"
+          groups:
+            - "Volume"
+
+        unique_races:
+          type: count_distinct
+          sql: "${TABLE}.race_id"
+          label: "Races with Stops"
+          groups:
+            - "Volume"
+
+        avg_stops_per_race:
+          type: number
+          sql: "COUNT(*)::float / NULLIF(COUNT(DISTINCT ${TABLE}.race_id || '-' || ${TABLE}.driver_id), 0)"
+          label: "Avg Stops per Driver per Race"
+          round: 1
+          groups:
+            - "Strategy"
+
+        pct_fast_stops:
+          type: number
+          sql: "SUM(CASE WHEN ${TABLE}.pit_stop_category = 'Fast' THEN 1 ELSE 0 END)::float * 100 / NULLIF(COUNT(*), 0)"
+          label: "Fast Stop %"
+          description: "Percentage of pit stops classified as Fast"
+          round: 1
+          groups:
+            - "Quality"
+
+        pct_slow_or_disaster:
+          type: number
+          sql: "SUM(CASE WHEN ${TABLE}.pit_stop_category IN ('Slow', 'Disaster') THEN 1 ELSE 0 END)::float * 100 / NULLIF(COUNT(*), 0)"
+          label: "Slow/Disaster Stop %"
+          description: "Percentage of pit stops classified as Slow or Disaster"
+          round: 1
+          groups:
+            - "Quality"
+
     columns:
+      # ──── IDs ────
       - name: pit_stop_id
         description: "Unique pit stop identifier"
         tests:
           - unique
           - not_null
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
       - name: race_id
         description: "Race identifier"
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
+      - name: driver_id
+        description: "Driver identifier"
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
+      # ──── Race Info ────
       - name: race_name
         description: "Grand Prix name"
+        meta:
+          dimension:
+            type: string
+            label: "Grand Prix"
+            groups:
+              - "Race Info"
+
       - name: race_date
         description: "Date of the race"
         meta:
           dimension:
             type: date
+            label: "Race Date"
+            time_intervals:
+              - RAW
+              - MONTH
+            groups:
+              - "Race Info"
+
       - name: round
         description: "Round number"
         meta:
           dimension:
             type: number
+            label: "Round"
+            groups:
+              - "Race Info"
+
       - name: circuit_name
         description: "Name of the circuit"
+        meta:
+          dimension:
+            type: string
+            label: "Circuit"
+            groups:
+              - "Race Info"
+
       - name: country
         description: "Country of the circuit"
-      - name: driver_id
-        description: "Driver identifier"
+        meta:
+          dimension:
+            type: string
+            label: "Country"
+            groups:
+              - "Race Info"
+
+      # ──── Driver & Team ────
       - name: driver_name
         description: "Full name of the driver"
+        meta:
+          dimension:
+            type: string
+            label: "Driver"
+            groups:
+              - "Driver & Team"
+
       - name: driver_number
         description: "Racing number"
         meta:
           dimension:
             type: number
+            label: "Car Number"
+            format: "id"
+            groups:
+              - "Driver & Team"
+
       - name: team
         description: "Constructor/team name"
+        meta:
+          dimension:
+            type: string
+            label: "Team"
+            groups:
+              - "Driver & Team"
+
+      # ──── Pit Stop Details ────
       - name: stop_number
         description: "Which pit stop for this driver (1st, 2nd, etc.)"
         meta:
           dimension:
             type: number
+            label: "Stop Number"
+            groups:
+              - "Pit Stop Details"
+
       - name: lap
         description: "Lap on which the pit stop occurred"
         meta:
           dimension:
             type: number
+            label: "Lap"
+            groups:
+              - "Pit Stop Details"
+
       - name: pit_stop_duration_ms
         description: "Pit stop duration in milliseconds"
         meta:
           dimension:
             type: number
             hidden: true
+            groups:
+              - "Pit Stop Details"
           metrics:
             avg_pit_stop_duration_ms:
               type: average
-              label: "Avg Pit Stop Duration (ms)"
+              label: "Avg Duration (ms)"
               round: 0
+              groups:
+                - "Duration"
             fastest_pit_stop_ms:
               type: min
-              label: "Fastest Pit Stop (ms)"
+              label: "Fastest Stop (ms)"
+              groups:
+                - "Duration"
             slowest_pit_stop_ms:
               type: max
-              label: "Slowest Pit Stop (ms)"
+              label: "Slowest Stop (ms)"
+              groups:
+                - "Duration"
+            median_pit_stop_ms:
+              type: median
+              label: "Median Duration (ms)"
+              groups:
+                - "Duration"
+
       - name: pit_stop_duration_seconds
         description: "Pit stop duration in seconds"
         meta:
           dimension:
             type: number
+            label: "Duration (seconds)"
+            round: 2
+            groups:
+              - "Pit Stop Details"
           metrics:
             avg_pit_stop_seconds:
               type: average
-              label: "Avg Pit Stop (seconds)"
+              label: "Avg Duration (seconds)"
               round: 2
+              groups:
+                - "Duration"
             fastest_pit_stop_seconds:
               type: min
-              label: "Fastest Pit Stop (seconds)"
+              label: "Fastest Stop (seconds)"
+              groups:
+                - "Duration"
+
       - name: pit_stop_category
         description: "Speed category (Fast/Normal/Slow/Disaster)"
+        meta:
+          dimension:
+            type: string
+            label: "Stop Category"
+            groups:
+              - "Pit Stop Details"
+            colors:
+              "Fast": "#22c55e"
+              "Normal": "#3b82f6"
+              "Slow": "#f59e0b"
+              "Disaster": "#ef4444"
+
       - name: race_progress_pct
         description: "Percentage of race completed when stop occurred"
         meta:
           dimension:
             type: number
+            label: "Race Progress %"
+            round: 1
+            groups:
+              - "Pit Stop Details"
           metrics:
             avg_stop_timing_pct:
               type: average
               label: "Avg Stop Timing (% of race)"
+              description: "Average point in the race when stops occur"
               round: 1
+              groups:
+                - "Strategy"

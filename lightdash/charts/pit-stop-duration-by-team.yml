@@ -1,0 +1,54 @@
+version: 1
+name: Avg Pit Stop Duration by Team
+slug: pit-stop-duration-by-team
+spaceSlug: f1-analytics
+tableName: fct_pit_stop_analysis
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions:
+  - fct_pit_stop_analysis_team
+  metrics:
+  - fct_pit_stop_analysis_avg_pit_stop_seconds
+  - fct_pit_stop_analysis_fastest_pit_stop_seconds
+  filters: {}
+  sorts:
+  - fieldId: fct_pit_stop_analysis_avg_pit_stop_seconds
+    descending: false
+  limit: 10
+  exploreName: fct_pit_stop_analysis
+  tableCalculations: []
+chartConfig:
+  type: cartesian
+  config:
+    layout:
+      xField: fct_pit_stop_analysis_team
+      yField:
+      - fct_pit_stop_analysis_avg_pit_stop_seconds
+      - fct_pit_stop_analysis_fastest_pit_stop_seconds
+      flipAxes: true
+    eChartsConfig:
+      legend:
+        show: true
+      xAxis:
+      - name: Seconds
+      yAxis:
+      - name: ''
+      series:
+      - type: bar
+        name: Avg Duration
+        color: '#3b82f6'
+        encode:
+          xRef:
+            field: fct_pit_stop_analysis_team
+          yRef:
+            field: fct_pit_stop_analysis_avg_pit_stop_seconds
+      - type: bar
+        name: Fastest Stop
+        color: '#22c55e'
+        encode:
+          xRef:
+            field: fct_pit_stop_analysis_team
+          yRef:
+            field: fct_pit_stop_analysis_fastest_pit_stop_seconds
+tableConfig:
+  columnOrder: []

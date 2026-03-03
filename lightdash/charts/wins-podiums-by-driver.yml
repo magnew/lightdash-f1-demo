@@ -1,0 +1,51 @@
+version: 1
+name: Wins & Podiums by Driver
+slug: wins-podiums-by-driver
+spaceSlug: f1-analytics
+tableName: fct_race_results
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions:
+  - fct_race_results_driver_name
+  metrics:
+  - fct_race_results_total_wins
+  - fct_race_results_total_podiums
+  filters: {}
+  sorts:
+  - fieldId: fct_race_results_total_podiums
+    descending: true
+  limit: 10
+  exploreName: fct_race_results
+  tableCalculations: []
+chartConfig:
+  type: cartesian
+  config:
+    layout:
+      xField: fct_race_results_driver_name
+      yField:
+      - fct_race_results_total_wins
+      - fct_race_results_total_podiums
+    eChartsConfig:
+      legend:
+        show: true
+      yAxis:
+      - name: Count
+      series:
+      - type: bar
+        name: Wins
+        color: '#eab308'
+        encode:
+          xRef:
+            field: fct_race_results_driver_name
+          yRef:
+            field: fct_race_results_total_wins
+      - type: bar
+        name: Podiums
+        color: '#3b82f6'
+        encode:
+          xRef:
+            field: fct_race_results_driver_name
+          yRef:
+            field: fct_race_results_total_podiums
+tableConfig:
+  columnOrder: []

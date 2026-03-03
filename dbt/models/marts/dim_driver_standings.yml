@@ -3,130 +3,327 @@ version: 2
 models:
   - name: dim_driver_standings
     description: "Driver championship standings with career statistics for the 2023 season"
+    meta:
+      label: "Driver Standings"
+      order_fields_by: "label"
+      group_label: "Championships"
+
+      ai_hint:
+        - "One row per driver with aggregated season statistics"
+        - "Use for championship standings, driver comparisons, and season summaries"
+        - "championship_position is the final WDC ranking"
+        - "Contains pre-calculated rates like podium_percentage and dnf_percentage"
+
+      group_details:
+        driver_info:
+          label: "Driver Info"
+          description: "Driver personal and team details"
+        championship:
+          label: "Championship"
+          description: "Points and standings"
+        race_stats:
+          label: "Race Statistics"
+          description: "Win, podium, and DNF counts"
+        averages:
+          label: "Performance Averages"
+          description: "Per-race averages and rates"
+
+      metrics:
+        driver_count:
+          type: count
+          sql: "${TABLE}.driver_id"
+          label: "Drivers"
+          groups:
+            - "Volume"
+
+        avg_championship_points:
+          type: average
+          sql: "${TABLE}.total_points"
+          label: "Avg Championship Points"
+          round: 0
+          groups:
+            - "Championship"
+
+        avg_wins_per_driver:
+          type: average
+          sql: "${TABLE}.wins"
+          label: "Avg Wins per Driver"
+          round: 1
+          groups:
+            - "Race Statistics"
+
     columns:
+      # ──── Driver Info ────
       - name: driver_id
         description: "Unique driver identifier"
         tests:
           - unique
           - not_null
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
       - name: driver_name
         description: "Full name of the driver"
+        meta:
+          dimension:
+            type: string
+            label: "Driver"
+            groups:
+              - "Driver Info"
+
       - name: driver_number
         description: "Racing number"
         meta:
           dimension:
             type: number
+            label: "Car Number"
+            format: "id"
+            groups:
+              - "Driver Info"
+
       - name: nationality
         description: "Driver's nationality"
+        meta:
+          dimension:
+            type: string
+            label: "Nationality"
+            groups:
+              - "Driver Info"
+
       - name: date_of_birth
         description: "Date of birth"
         meta:
           dimension:
             type: date
+            label: "Date of Birth"
+            time_intervals:
+              - RAW
+              - YEAR
+            groups:
+              - "Driver Info"
+
       - name: age
         description: "Current age"
         meta:
           dimension:
             type: number
+            label: "Age"
+            groups:
+              - "Driver Info"
+
       - name: team
         description: "Constructor/team name"
+        meta:
+          dimension:
+            type: string
+            label: "Team"
+            groups:
+              - "Driver Info"
+
       - name: engine_manufacturer
         description: "Engine supplier"
+        meta:
+          dimension:
+            type: string
+            label: "Engine"
+            groups:
+              - "Driver Info"
+
+      # ──── Championship ────
       - name: championship_position
         description: "Final championship position"
         meta:
           dimension:
             type: number
+            label: "WDC Position"
+            groups:
+              - "Championship"
+
       - name: total_points
         description: "Total championship points"
         meta:
           dimension:
             type: number
+            label: "Total Points"
+            groups:
+              - "Championship"
           metrics:
             sum_total_points:
               type: sum
-              label: "Total Points"
+              label: "Total Points (All Drivers)"
+              groups:
+                - "Championship"
+            max_points:
+              type: max
+              label: "Highest Points Total"
+              groups:
+                - "Championship"
+
+      # ──── Race Statistics ────
       - name: races_entered
         description: "Number of races entered"
         meta:
           dimension:
             type: number
+            label: "Races Entered"
+            groups:
+              - "Race Statistics"
+
       - name: wins
         description: "Number of race wins"
         meta:
           dimension:
             type: number
+            label: "Wins"
+            groups:
+              - "Race Statistics"
           metrics:
             sum_wins:
               type: sum
-              label: "Total Wins"
+              label: "Total Wins (All Drivers)"
+              groups:
+                - "Race Statistics"
+
       - name: podiums
         description: "Number of podium finishes"
         meta:
           dimension:
             type: number
+            label: "Podiums"
+            groups:
+              - "Race Statistics"
           metrics:
             sum_podiums:
               type: sum
-              label: "Total Podiums"
+              label: "Total Podiums (All Drivers)"
+              groups:
+                - "Race Statistics"
+
       - name: p1_count
         description: "Number of 1st place finishes"
         meta:
           dimension:
             type: number
+            label: "P1 Finishes"
+            groups:
+              - "Race Statistics"
+
       - name: p2_count
         description: "Number of 2nd place finishes"
         meta:
           dimension:
             type: number
+            label: "P2 Finishes"
+            groups:
+              - "Race Statistics"
+
       - name: p3_count
         description: "Number of 3rd place finishes"
         meta:
           dimension:
             type: number
+            label: "P3 Finishes"
+            groups:
+              - "Race Statistics"
+
       - name: points_finishes
         description: "Number of points finishes (P1-P10)"
         meta:
           dimension:
             type: number
+            label: "Points Finishes"
+            groups:
+              - "Race Statistics"
+
       - name: dnfs
         description: "Number of retirements"
         meta:
           dimension:
             type: number
+            label: "DNFs"
+            groups:
+              - "Race Statistics"
+
+      # ──── Performance Averages ────
       - name: avg_grid_position
         description: "Average starting position"
         meta:
           dimension:
             type: number
+            label: "Avg Grid Position"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: avg_finish_position
         description: "Average finishing position"
         meta:
           dimension:
             type: number
+            label: "Avg Finish Position"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: avg_positions_gained
         description: "Average positions gained per race"
         meta:
           dimension:
             type: number
+            label: "Avg Positions Gained"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: avg_points_per_race
         description: "Average points scored per race"
         meta:
           dimension:
             type: number
+            label: "Avg Points per Race"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: podium_percentage
         description: "Percentage of races finishing on podium"
         meta:
           dimension:
             type: number
+            label: "Podium %"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: dnf_percentage
         description: "Percentage of races with DNF"
         meta:
           dimension:
             type: number
+            label: "DNF %"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: best_fastest_lap_ms
         description: "Best fastest lap across all races (ms)"
         meta:
           dimension:
             type: number
             hidden: true
+
+      - name: driver_image_url
+        description: "Driver headshot image URL"
+        meta:
+          dimension:
+            type: string
+            label: "Photo"
+            groups:
+              - "Driver Info"
+            image:
+              url: "${value.raw}"
+              width: 40
+              height: 40
+              fit: "cover"

@@ -1,0 +1,52 @@
+version: 1
+name: Constructor Championship Points
+slug: constructor-points-comparison
+spaceSlug: f1-analytics
+tableName: fct_constructor_standings
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions:
+  - fct_constructor_standings_constructor_name
+  - fct_constructor_standings_total_points
+  metrics: []
+  filters: {}
+  sorts:
+  - fieldId: fct_constructor_standings_total_points
+    descending: false
+  limit: 10
+  exploreName: fct_constructor_standings
+  tableCalculations: []
+chartConfig:
+  type: cartesian
+  config:
+    layout:
+      xField: fct_constructor_standings_constructor_name
+      yField:
+      - fct_constructor_standings_total_points
+      flipAxes: true
+      colorByCategory: true
+      categoryColorOverrides:
+        Red Bull Racing: "#3671C6"
+        Scuderia Ferrari: "#E8002D"
+        Mercedes-AMG Petronas: "#6CD3BF"
+        McLaren: "#FF8000"
+        Aston Martin: "#358C75"
+        Alpine: "#2293D1"
+        Williams: "#37BEDD"
+        AlphaTauri: "#5E8FAA"
+        Alfa Romeo: "#C92D4B"
+        Haas: "#B6BABD"
+    eChartsConfig:
+      xAxis:
+      - name: Points
+      yAxis:
+      - name: ''
+      series:
+      - type: bar
+        encode:
+          xRef:
+            field: fct_constructor_standings_constructor_name
+          yRef:
+            field: fct_constructor_standings_total_points
+tableConfig:
+  columnOrder: []

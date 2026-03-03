@@ -1,0 +1,23 @@
+version: 1
+name: Total Races
+slug: total-race-wins-kpi
+spaceSlug: f1-analytics
+tableName: fct_race_results
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions: []
+  metrics:
+  - fct_race_results_race_count
+  filters: {}
+  sorts: []
+  limit: 1
+  exploreName: fct_race_results
+  tableCalculations: []
+chartConfig:
+  type: big_number
+  config:
+    selectedField: fct_race_results_race_count
+    label: Total Races
+    showBigNumberLabel: true
+tableConfig:
+  columnOrder: []

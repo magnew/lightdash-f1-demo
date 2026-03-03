@@ -1,0 +1,37 @@
+version: 1
+name: Race Finish Status Breakdown
+slug: dnf-status-breakdown
+spaceSlug: f1-analytics
+tableName: fct_race_results
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions:
+  - fct_race_results_status
+  metrics:
+  - fct_race_results_result_count
+  filters: {}
+  sorts:
+  - fieldId: fct_race_results_result_count
+    descending: true
+  limit: 10
+  exploreName: fct_race_results
+  tableCalculations: []
+chartConfig:
+  type: pie
+  config:
+    groupFieldIds:
+    - fct_race_results_status
+    metricId: fct_race_results_result_count
+    isDonut: true
+    valueLabel: inside
+    showValue: true
+    showPercentage: true
+    showLegend: true
+    legendPosition: vertical
+    groupColorOverrides:
+      Finished: '#22c55e'
+      DNF: '#ef4444'
+      +1 Lap: '#f59e0b'
+      +2 Laps: '#f97316'
+tableConfig:
+  columnOrder: []

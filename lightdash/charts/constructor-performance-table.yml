@@ -1,0 +1,62 @@
+version: 1
+name: Constructor Performance Summary
+slug: constructor-performance-table
+spaceSlug: f1-analytics
+tableName: fct_constructor_standings
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions:
+  - fct_constructor_standings_constructor_name
+  - fct_constructor_standings_championship_position
+  - fct_constructor_standings_total_points
+  - fct_constructor_standings_wins
+  - fct_constructor_standings_podiums
+  - fct_constructor_standings_dnfs
+  - fct_constructor_standings_avg_finish_position
+  - fct_constructor_standings_podium_rate
+  metrics: []
+  filters: {}
+  sorts:
+  - fieldId: fct_constructor_standings_championship_position
+    descending: false
+  limit: 10
+  exploreName: fct_constructor_standings
+  tableCalculations: []
+chartConfig:
+  type: table
+  config:
+    showColumnCalculation: false
+    hideRowNumbers: true
+    columns:
+      fct_constructor_standings_championship_position:
+        name: Pos
+        frozen: true
+      fct_constructor_standings_constructor_name:
+        name: Team
+        frozen: true
+      fct_constructor_standings_total_points:
+        name: Points
+        displayStyle: bar
+        color: '#8b5cf6'
+      fct_constructor_standings_wins:
+        name: Wins
+      fct_constructor_standings_podiums:
+        name: Podiums
+      fct_constructor_standings_dnfs:
+        name: DNFs
+      fct_constructor_standings_avg_finish_position:
+        name: Avg Finish
+      fct_constructor_standings_podium_rate:
+        name: Podium %
+    conditionalFormattings:
+    - target:
+        fieldId: fct_constructor_standings_podium_rate
+      color:
+        start: '#FFFFFF'
+        end: '#22c55e'
+      rule:
+        min: auto
+        max: auto
+      applyTo: cell
+tableConfig:
+  columnOrder: []

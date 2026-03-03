@@ -1,0 +1,234 @@
+version: 1
+name: F1 2023 Season Overview
+slug: f1-season-overview
+spaceSlug: f1-analytics
+updatedAt: '2026-03-17T00:00:00.000Z'
+description: Complete overview of the 2023 Formula 1 season - driver standings, race
+  results, constructor performance, and pit stop analysis
+tabs:
+- uuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+  name: Season Overview
+  order: 0
+- uuid: e9dfd740-8e5c-48e4-8612-eaf093ce9ea6
+  name: 2023 Champion
+  order: 1
+tiles:
+- type: markdown
+  tabUuid: e9dfd740-8e5c-48e4-8612-eaf093ce9ea6
+  x: 0
+  y: 0
+  w: 18
+  h: 12
+  properties:
+    title: ''
+    content: '# Max Verstappen - 2023 World Champion
+
+
+      ![Max Verstappen](https://media.formula1.com/image/upload/c_fill,w_720/q_auto/v1740000001/common/f1/2026/redbullracing/maxver01/2026redbullracingmaxver01right.webp)
+
+
+      **Max Emilian Verstappen** dominated the 2023 season with Red Bull Racing,
+
+      winning a record-breaking number of races and securing his third consecutive
+
+      World Drivers'' Championship title.
+
+
+      - **Nationality:** Dutch
+
+      - **Team:** Red Bull Racing
+
+      - **Car Number:** 1
+
+      '
+- type: saved_chart
+  tabUuid: e9dfd740-8e5c-48e4-8612-eaf093ce9ea6
+  x: 18
+  y: 0
+  w: 18
+  h: 12
+  properties:
+    chartSlug: 2023-results
+    title: 2023 Results
+- type: saved_chart
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+  x: 0
+  y: 0
+  w: 9
+  h: 3
+  properties:
+    chartSlug: total-race-wins-kpi
+    title: Total Races
+- type: markdown
+  x: 9
+  y: 0
+  w: 27
+  h: 3
+  properties:
+    title: ''
+    content: '# 2023 Formula 1 Season
+
+      Use the **Grand Prix** filter above to drill into a specific race weekend.
+
+      Charts from Driver & Constructor Standings show full-season aggregates.
+
+      '
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: heading
+  x: 0
+  y: 3
+  w: 36
+  h: 1
+  properties:
+    text: Driver Championship
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 0
+  y: 4
+  w: 18
+  h: 9
+  properties:
+    chartSlug: points-by-driver
+    title: Championship Points by Driver
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 18
+  y: 4
+  w: 18
+  h: 9
+  properties:
+    chartSlug: driver-championship-standings
+    title: Driver Standings
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: heading
+  x: 0
+  y: 13
+  w: 36
+  h: 1
+  properties:
+    text: Race Performance
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 0
+  y: 14
+  w: 18
+  h: 8
+  properties:
+    chartSlug: wins-podiums-by-driver
+    title: Wins & Podiums by Driver
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 18
+  y: 14
+  w: 18
+  h: 8
+  properties:
+    chartSlug: grid-vs-finish-scatter
+    title: Grid vs Finish Position
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 0
+  y: 22
+  w: 18
+  h: 8
+  properties:
+    chartSlug: points-by-round
+    title: Points Scored by Round
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 18
+  y: 22
+  w: 18
+  h: 8
+  properties:
+    chartSlug: dnf-status-breakdown
+    title: Race Finish Status
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: heading
+  x: 0
+  y: 30
+  w: 36
+  h: 1
+  properties:
+    text: Constructor Championship
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 0
+  y: 31
+  w: 18
+  h: 8
+  properties:
+    chartSlug: constructor-points-comparison
+    title: Constructor Points
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 18
+  y: 31
+  w: 18
+  h: 8
+  properties:
+    chartSlug: constructor-performance-table
+    title: Constructor Performance Summary
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: heading
+  x: 0
+  y: 39
+  w: 36
+  h: 1
+  properties:
+    text: Pit Stop Analysis
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 0
+  y: 40
+  w: 18
+  h: 8
+  properties:
+    chartSlug: pit-stop-duration-by-team
+    title: Avg Pit Stop Duration by Team
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+- type: saved_chart
+  x: 18
+  y: 40
+  w: 18
+  h: 8
+  properties:
+    chartSlug: pit-stop-category-breakdown
+    title: Pit Stop Quality Distribution
+  tabUuid: 3728f5b4-1201-4174-9595-3310c1935c8b
+filters:
+  metrics: []
+  tableCalculations: []
+  dimensions:
+  - target:
+      fieldId: fct_race_results_race_name
+      tableName: fct_race_results
+    operator: equals
+    values: []
+    label: Grand Prix
+    tileTargets:
+      total-race-wins-kpi:
+        fieldId: fct_race_results_race_name
+        tableName: fct_race_results
+      wins-podiums-by-driver:
+        fieldId: fct_race_results_race_name
+        tableName: fct_race_results
+      grid-vs-finish-scatter:
+        fieldId: fct_race_results_race_name
+        tableName: fct_race_results
+      points-by-round:
+        fieldId: fct_race_results_race_name
+        tableName: fct_race_results
+      dnf-status-breakdown:
+        fieldId: fct_race_results_race_name
+        tableName: fct_race_results
+      pit-stop-duration-by-team:
+        fieldId: fct_pit_stop_analysis_race_name
+        tableName: fct_pit_stop_analysis
+      pit-stop-category-breakdown:
+        fieldId: fct_pit_stop_analysis_race_name
+        tableName: fct_pit_stop_analysis
+      points-by-driver: false
+      driver-championship-standings: false
+      constructor-points-comparison: false
+      constructor-performance-table: false

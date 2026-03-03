@@ -1,0 +1,37 @@
+version: 1
+name: Pit Stop Quality Distribution
+slug: pit-stop-category-breakdown
+spaceSlug: f1-analytics
+tableName: fct_pit_stop_analysis
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions:
+  - fct_pit_stop_analysis_pit_stop_category
+  metrics:
+  - fct_pit_stop_analysis_pit_stop_count
+  filters: {}
+  sorts:
+  - fieldId: fct_pit_stop_analysis_pit_stop_count
+    descending: true
+  limit: 10
+  exploreName: fct_pit_stop_analysis
+  tableCalculations: []
+chartConfig:
+  type: pie
+  config:
+    groupFieldIds:
+    - fct_pit_stop_analysis_pit_stop_category
+    metricId: fct_pit_stop_analysis_pit_stop_count
+    isDonut: true
+    valueLabel: inside
+    showValue: true
+    showPercentage: true
+    showLegend: true
+    legendPosition: vertical
+    groupColorOverrides:
+      Fast: '#22c55e'
+      Normal: '#3b82f6'
+      Slow: '#f59e0b'
+      Disaster: '#ef4444'
+tableConfig:
+  columnOrder: []

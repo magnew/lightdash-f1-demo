@@ -1,0 +1,83 @@
+name: Championship Points by Driver
+description: null
+tableName: dim_driver_standings
+updatedAt: "2026-03-17T11:47:39.320Z"
+metricQuery:
+  exploreName: dim_driver_standings
+  dimensions:
+    - dim_driver_standings_driver_name
+    - dim_driver_standings_total_points
+  metrics: []
+  filters: {}
+  sorts:
+    - fieldId: dim_driver_standings_total_points
+      descending: true
+  limit: 20
+  metricOverrides: {}
+  dimensionOverrides: {}
+  tableCalculations: []
+  additionalMetrics: []
+  customDimensions: []
+chartConfig:
+  type: cartesian
+  config:
+    layout:
+      xField: dim_driver_standings_driver_name
+      yField:
+        - dim_driver_standings_total_points
+      colorByCategory: true
+      categoryColorOverrides:
+        # Red Bull Racing
+        Max Verstappen: "#3671C6"
+        Sergio Perez: "#3671C6"
+        # Mercedes
+        Lewis Hamilton: "#6CD3BF"
+        George Russell: "#6CD3BF"
+        # Ferrari
+        Charles Leclerc: "#E8002D"
+        Carlos Sainz: "#E8002D"
+        # McLaren
+        Lando Norris: "#FF8000"
+        Oscar Piastri: "#FF8000"
+        # Aston Martin
+        Fernando Alonso: "#358C75"
+        Lance Stroll: "#358C75"
+        # Alpine
+        Pierre Gasly: "#2293D1"
+        Esteban Ocon: "#2293D1"
+        # Williams
+        Alexander Albon: "#37BEDD"
+        Logan Sargeant: "#37BEDD"
+        # AlphaTauri
+        Yuki Tsunoda: "#5E8FAA"
+        Daniel Ricciardo: "#5E8FAA"
+        # Alfa Romeo
+        Valtteri Bottas: "#C92D4B"
+        Guanyu Zhou: "#C92D4B"
+        # Haas
+        Kevin Magnussen: "#B6BABD"
+        Nico Hulkenberg: "#B6BABD"
+    eChartsConfig:
+      xAxis:
+        - name: ""
+      yAxis:
+        - name: Points
+      series:
+        - type: bar
+          color: "#3b82f6"
+          encode:
+            xRef:
+              field: dim_driver_standings_driver_name
+            yRef:
+              field: dim_driver_standings_total_points
+          yAxisIndex: 0
+          isFilteredOut: false
+      showAxisTicks: false
+slug: points-by-driver
+tableConfig:
+  columnOrder:
+    - dim_driver_standings_driver_name
+    - dim_driver_standings_total_points
+spaceSlug: f1-analytics
+version: 1
+downloadedAt: "2026-03-17T11:48:37.836Z"

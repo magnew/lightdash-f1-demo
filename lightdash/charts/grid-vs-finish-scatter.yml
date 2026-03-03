@@ -1,0 +1,40 @@
+version: 1
+name: Grid Position vs Finish Position
+slug: grid-vs-finish-scatter
+spaceSlug: f1-analytics
+tableName: fct_race_results
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions:
+  - fct_race_results_driver_name
+  metrics:
+  - fct_race_results_average_grid_position
+  - fct_race_results_average_finish_position
+  filters: {}
+  sorts:
+  - fieldId: fct_race_results_average_grid_position
+    descending: false
+  limit: 20
+  exploreName: fct_race_results
+  tableCalculations: []
+chartConfig:
+  type: cartesian
+  config:
+    layout:
+      xField: fct_race_results_average_grid_position
+      yField:
+      - fct_race_results_average_finish_position
+    eChartsConfig:
+      xAxis:
+      - name: Avg Grid Position
+      yAxis:
+      - name: Avg Finish Position
+      series:
+      - type: scatter
+        encode:
+          xRef:
+            field: fct_race_results_average_grid_position
+          yRef:
+            field: fct_race_results_average_finish_position
+tableConfig:
+  columnOrder: []

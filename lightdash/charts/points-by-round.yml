@@ -1,0 +1,41 @@
+version: 1
+name: DNFs by Round
+slug: points-by-round
+spaceSlug: f1-analytics
+tableName: fct_race_results
+updatedAt: '2026-03-17T00:00:00.000Z'
+metricQuery:
+  dimensions:
+  - fct_race_results_round
+  - fct_race_results_race_name
+  metrics:
+  - fct_race_results_total_dnfs
+  filters: {}
+  sorts:
+  - fieldId: fct_race_results_round
+    descending: false
+  limit: 25
+  exploreName: fct_race_results
+  tableCalculations: []
+chartConfig:
+  type: cartesian
+  config:
+    layout:
+      xField: fct_race_results_race_name
+      yField:
+      - fct_race_results_total_dnfs
+    eChartsConfig:
+      xAxis:
+      - name: ''
+      yAxis:
+      - name: DNFs
+      series:
+      - type: bar
+        color: '#ef4444'
+        encode:
+          xRef:
+            field: fct_race_results_race_name
+          yRef:
+            field: fct_race_results_total_dnfs
+tableConfig:
+  columnOrder: []

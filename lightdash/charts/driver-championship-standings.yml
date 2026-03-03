@@ -1,0 +1,125 @@
+name: Driver Championship Standings
+description: null
+tableName: dim_driver_standings
+updatedAt: "2026-03-17T11:38:13.055Z"
+metricQuery:
+  exploreName: dim_driver_standings
+  dimensions:
+    - dim_driver_standings_driver_name
+    - dim_driver_standings_team
+    - dim_driver_standings_championship_position
+  metrics: []
+  filters: {}
+  sorts:
+    - fieldId: dim_driver_standings_championship_position
+      descending: false
+  limit: 20
+  metricOverrides: {}
+  dimensionOverrides: {}
+  tableCalculations: []
+  additionalMetrics: []
+  customDimensions: []
+chartConfig:
+  type: table
+  config:
+    columns:
+      dim_driver_standings_team:
+        name: Team
+      dim_driver_standings_driver_name:
+        name: Driver
+        frozen: true
+      dim_driver_standings_championship_position:
+        name: Pos
+        frozen: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    conditionalFormattings:
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#3671C6"
+        rules:
+          - operator: equals
+            values:
+              - "Red Bull Racing"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#E8002D"
+        rules:
+          - operator: equals
+            values:
+              - "Scuderia Ferrari"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#6CD3BF"
+        rules:
+          - operator: equals
+            values:
+              - "Mercedes-AMG Petronas"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#FF8000"
+        rules:
+          - operator: equals
+            values:
+              - "McLaren"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#358C75"
+        rules:
+          - operator: equals
+            values:
+              - "Aston Martin"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#2293D1"
+        rules:
+          - operator: equals
+            values:
+              - "Alpine"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#37BEDD"
+        rules:
+          - operator: equals
+            values:
+              - "Williams"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#5E8FAA"
+        rules:
+          - operator: equals
+            values:
+              - "AlphaTauri"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#C92D4B"
+        rules:
+          - operator: equals
+            values:
+              - "Alfa Romeo"
+        applyTo: row
+      - target:
+          fieldId: dim_driver_standings_team
+        color: "#B6BABD"
+        rules:
+          - operator: equals
+            values:
+              - "Haas"
+        applyTo: row
+slug: driver-championship-standings
+tableConfig:
+  columnOrder:
+    - dim_driver_standings_driver_name
+    - dim_driver_standings_team
+    - dim_driver_standings_championship_position
+spaceSlug: f1-analytics
+version: 1
+downloadedAt: "2026-03-17T11:51:26.790Z"

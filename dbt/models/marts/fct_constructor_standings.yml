@@ -3,73 +3,192 @@ version: 2
 models:
   - name: fct_constructor_standings
     description: "Constructor championship standings with team statistics for the 2023 season"
+    meta:
+      label: "Constructor Standings"
+      order_fields_by: "label"
+      group_label: "Championships"
+
+      ai_hint:
+        - "One row per constructor/team with aggregated season statistics"
+        - "Use for constructor championship standings and team comparisons"
+        - "Includes both drivers' combined results per team"
+        - "championship_position is the final WCC ranking"
+
+      group_details:
+        team_info:
+          label: "Team Info"
+          description: "Constructor name, nationality, and engine"
+        championship:
+          label: "Championship"
+          description: "Points and standings"
+        race_stats:
+          label: "Race Statistics"
+          description: "Win, podium, and DNF counts"
+        averages:
+          label: "Performance Averages"
+          description: "Per-race averages and rates"
+
+      metrics:
+        team_count:
+          type: count
+          sql: "${TABLE}.constructor_id"
+          label: "Teams"
+          groups:
+            - "Volume"
+
+        total_constructor_points:
+          type: sum
+          sql: "${TABLE}.total_points"
+          label: "Total Points (All Teams)"
+          groups:
+            - "Championship"
+
     columns:
+      # ──── Team Info ────
       - name: constructor_id
         description: "Unique constructor identifier"
         tests:
           - unique
           - not_null
+        meta:
+          dimension:
+            type: string
+            hidden: true
+
       - name: constructor_name
         description: "Team name"
+        meta:
+          dimension:
+            type: string
+            label: "Team"
+            groups:
+              - "Team Info"
+
       - name: nationality
         description: "Team's nationality"
+        meta:
+          dimension:
+            type: string
+            label: "Nationality"
+            groups:
+              - "Team Info"
+
       - name: engine_manufacturer
         description: "Engine supplier"
+        meta:
+          dimension:
+            type: string
+            label: "Engine"
+            groups:
+              - "Team Info"
+
+      # ──── Championship ────
       - name: championship_position
         description: "Final constructor championship position"
         meta:
           dimension:
             type: number
+            label: "WCC Position"
+            groups:
+              - "Championship"
+
       - name: total_points
         description: "Total constructor championship points"
         meta:
           dimension:
             type: number
+            label: "Total Points"
+            groups:
+              - "Championship"
+
+      # ──── Race Statistics ────
       - name: races_entered
         description: "Number of races entered"
         meta:
           dimension:
             type: number
+            label: "Races Entered"
+            groups:
+              - "Race Statistics"
+
       - name: wins
         description: "Number of race wins"
         meta:
           dimension:
             type: number
+            label: "Wins"
+            groups:
+              - "Race Statistics"
+
       - name: podiums
         description: "Number of podium finishes across both drivers"
         meta:
           dimension:
             type: number
+            label: "Podiums"
+            groups:
+              - "Race Statistics"
+
       - name: dnfs
         description: "Total DNFs across both drivers"
         meta:
           dimension:
             type: number
+            label: "DNFs"
+            groups:
+              - "Race Statistics"
+
+      # ──── Performance Averages ────
       - name: avg_finish_position
         description: "Average finishing position"
         meta:
           dimension:
             type: number
+            label: "Avg Finish Position"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: avg_grid_position
         description: "Average grid position"
         meta:
           dimension:
             type: number
+            label: "Avg Grid Position"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: points_per_race
         description: "Average points per race weekend"
         meta:
           dimension:
             type: number
+            label: "Points per Race"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: podium_rate
         description: "Percentage of results on the podium"
         meta:
           dimension:
             type: number
+            label: "Podium Rate %"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: dnf_rate
         description: "Percentage of results with DNF"
         meta:
           dimension:
             type: number
+            label: "DNF Rate %"
+            round: 1
+            groups:
+              - "Performance Averages"
+
       - name: best_fastest_lap_ms
         description: "Best fastest lap time"
         meta:
