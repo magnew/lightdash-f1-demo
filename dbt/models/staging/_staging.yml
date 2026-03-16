@@ -1,0 +1,181 @@
+version: 2
+
+models:
+  - name: stg_drivers
+    description: "Staged driver information for the 2023 F1 season"
+    columns:
+      - name: driver_id
+        description: "Unique driver identifier"
+        tests:
+          - unique
+          - not_null
+      - name: driver_ref
+        description: "Short reference code for the driver"
+      - name: first_name
+        description: "Driver's first name"
+      - name: last_name
+        description: "Driver's last name"
+      - name: full_name
+        description: "Driver's full name"
+      - name: date_of_birth
+        description: "Driver's date of birth"
+      - name: nationality
+        description: "Driver's nationality"
+      - name: driver_number
+        description: "Driver's racing number"
+      - name: constructor_id
+        description: "Team the driver races for"
+      - name: age
+        description: "Driver's current age"
+
+  - name: stg_constructors
+    description: "Staged constructor/team information"
+    columns:
+      - name: constructor_id
+        description: "Unique constructor identifier"
+        tests:
+          - unique
+          - not_null
+      - name: constructor_ref
+        description: "Short reference code"
+      - name: constructor_name
+        description: "Full team name"
+      - name: nationality
+        description: "Team's nationality"
+      - name: engine_manufacturer
+        description: "Engine supplier"
+
+  - name: stg_circuits
+    description: "Staged circuit information with location data"
+    columns:
+      - name: circuit_id
+        description: "Unique circuit identifier"
+        tests:
+          - unique
+          - not_null
+      - name: circuit_ref
+        description: "Short reference code"
+      - name: circuit_name
+        description: "Full circuit name"
+      - name: city
+        description: "City where the circuit is located"
+      - name: country
+        description: "Country where the circuit is located"
+      - name: latitude
+        description: "Circuit latitude"
+      - name: longitude
+        description: "Circuit longitude"
+      - name: circuit_length_km
+        description: "Circuit length in kilometers"
+      - name: circuit_type
+        description: "Type of circuit (permanent or street)"
+
+  - name: stg_races
+    description: "Staged race event information for 2023 season"
+    columns:
+      - name: race_id
+        description: "Unique race identifier"
+        tests:
+          - unique
+          - not_null
+      - name: season
+        description: "Season year"
+      - name: round
+        description: "Round number in the season"
+      - name: circuit_id
+        description: "Circuit where the race took place"
+      - name: race_name
+        description: "Official race name"
+      - name: race_date
+        description: "Date of the race"
+      - name: total_laps
+        description: "Total laps in the race"
+
+  - name: stg_results
+    description: "Staged race results with calculated fields"
+    columns:
+      - name: result_id
+        description: "Unique result identifier"
+        tests:
+          - unique
+          - not_null
+      - name: race_id
+        description: "Race identifier"
+      - name: driver_id
+        description: "Driver identifier"
+      - name: constructor_id
+        description: "Constructor identifier"
+      - name: grid_position
+        description: "Starting grid position"
+      - name: finish_position
+        description: "Finishing position (null if DNF)"
+      - name: points
+        description: "Championship points scored"
+      - name: status
+        description: "Race finish status"
+      - name: laps_completed
+        description: "Number of laps completed"
+      - name: fastest_lap_time_ms
+        description: "Fastest lap time in milliseconds"
+      - name: fastest_lap_time_formatted
+        description: "Fastest lap time formatted as M:SS.mmm"
+      - name: gap_to_leader_ms
+        description: "Gap to race leader in milliseconds"
+      - name: gap_display
+        description: "Human readable gap to leader"
+      - name: is_winner
+        description: "Whether the driver won the race"
+      - name: is_podium
+        description: "Whether the driver finished on the podium"
+      - name: is_points_finish
+        description: "Whether the driver scored points"
+      - name: is_dnf
+        description: "Whether the driver did not finish"
+
+  - name: stg_qualifying
+    description: "Staged qualifying session results"
+    columns:
+      - name: qualifying_id
+        description: "Unique qualifying result identifier"
+        tests:
+          - unique
+          - not_null
+      - name: race_id
+        description: "Race identifier"
+      - name: driver_id
+        description: "Driver identifier"
+      - name: q1_time_ms
+        description: "Q1 lap time in milliseconds"
+      - name: q2_time_ms
+        description: "Q2 lap time in milliseconds (null if eliminated in Q1)"
+      - name: q3_time_ms
+        description: "Q3 lap time in milliseconds (null if eliminated in Q1 or Q2)"
+      - name: grid_position
+        description: "Final qualifying position"
+      - name: eliminated_in
+        description: "Which qualifying session the driver was eliminated in"
+      - name: best_qualifying_time_ms
+        description: "Best qualifying lap time across all sessions"
+
+  - name: stg_pit_stops
+    description: "Staged pit stop data with duration categories"
+    columns:
+      - name: pit_stop_id
+        description: "Unique pit stop identifier"
+        tests:
+          - unique
+          - not_null
+      - name: race_id
+        description: "Race identifier"
+      - name: driver_id
+        description: "Driver identifier"
+      - name: stop_number
+        description: "Pit stop number in the race for this driver"
+      - name: lap
+        description: "Lap on which the pit stop occurred"
+      - name: pit_stop_duration_ms
+        description: "Pit stop duration in milliseconds"
+      - name: pit_stop_duration_seconds
+        description: "Pit stop duration in seconds"
+      - name: pit_stop_category
+        description: "Category based on stop duration (Fast/Normal/Slow/Disaster)"

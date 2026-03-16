@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: fct_constructor_standings
+    description: "Constructor championship standings with team statistics for the 2023 season"
+    columns:
+      - name: constructor_id
+        description: "Unique constructor identifier"
+        tests:
+          - unique
+          - not_null
+      - name: constructor_name
+        description: "Team name"
+      - name: nationality
+        description: "Team's nationality"
+      - name: engine_manufacturer
+        description: "Engine supplier"
+      - name: championship_position
+        description: "Final constructor championship position"
+        meta:
+          dimension:
+            type: number
+      - name: total_points
+        description: "Total constructor championship points"
+        meta:
+          dimension:
+            type: number
+      - name: races_entered
+        description: "Number of races entered"
+        meta:
+          dimension:
+            type: number
+      - name: wins
+        description: "Number of race wins"
+        meta:
+          dimension:
+            type: number
+      - name: podiums
+        description: "Number of podium finishes across both drivers"
+        meta:
+          dimension:
+            type: number
+      - name: dnfs
+        description: "Total DNFs across both drivers"
+        meta:
+          dimension:
+            type: number
+      - name: avg_finish_position
+        description: "Average finishing position"
+        meta:
+          dimension:
+            type: number
+      - name: avg_grid_position
+        description: "Average grid position"
+        meta:
+          dimension:
+            type: number
+      - name: points_per_race
+        description: "Average points per race weekend"
+        meta:
+          dimension:
+            type: number
+      - name: podium_rate
+        description: "Percentage of results on the podium"
+        meta:
+          dimension:
+            type: number
+      - name: dnf_rate
+        description: "Percentage of results with DNF"
+        meta:
+          dimension:
+            type: number
+      - name: best_fastest_lap_ms
+        description: "Best fastest lap time"
+        meta:
+          dimension:
+            type: number
+            hidden: true

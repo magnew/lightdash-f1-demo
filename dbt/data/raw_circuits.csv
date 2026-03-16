@@ -1,0 +1,23 @@
+circuit_id,circuit_ref,circuit_name,city,country,latitude,longitude,circuit_length_km,circuit_type
+1,bahrain,Bahrain International Circuit,Sakhir,Bahrain,26.0325,50.5106,5.412,street
+2,jeddah,Jeddah Corniche Circuit,Jeddah,Saudi Arabia,21.6319,39.1044,6.174,street
+3,albert_park,Albert Park Circuit,Melbourne,Australia,-37.8497,144.968,5.278,street
+4,baku,Baku City Circuit,Baku,Azerbaijan,40.3725,49.8533,6.003,street
+5,miami,Miami International Autodrome,Miami,United States,25.9581,-80.2389,5.412,street
+6,monaco,Circuit de Monaco,Monte Carlo,Monaco,43.7347,7.4206,3.337,street
+7,barcelona,Circuit de Barcelona-Catalunya,Barcelona,Spain,41.57,2.2611,4.657,permanent
+8,gilles_villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,45.5,-73.5228,4.361,street
+9,red_bull_ring,Red Bull Ring,Spielberg,Austria,47.2197,14.7647,4.318,permanent
+10,silverstone,Silverstone Circuit,Silverstone,United Kingdom,52.0786,-1.0169,5.891,permanent
+11,hungaroring,Hungaroring,Budapest,Hungary,47.5789,19.2486,4.381,permanent
+12,spa,Circuit de Spa-Francorchamps,Stavelot,Belgium,50.4372,5.9714,7.004,permanent
+13,zandvoort,Circuit Zandvoort,Zandvoort,Netherlands,52.3888,4.5409,4.259,permanent
+14,monza,Autodromo Nazionale Monza,Monza,Italy,45.6156,9.2811,5.793,permanent
+15,marina_bay,Marina Bay Street Circuit,Singapore,Singapore,1.2914,103.8644,4.94,street
+16,suzuka,Suzuka International Racing Course,Suzuka,Japan,34.8431,136.541,5.807,permanent
+17,lusail,Lusail International Circuit,Lusail,Qatar,25.49,51.4542,5.419,permanent
+18,cota,Circuit of the Americas,Austin,United States,30.1328,-97.6411,5.513,permanent
+19,rodriguez,Autodromo Hermanos Rodriguez,Mexico City,Mexico,19.4042,-99.0907,4.304,permanent
+20,interlagos,Autodromo Jose Carlos Pace,Sao Paulo,Brazil,-23.7036,-46.6997,4.309,permanent
+21,las_vegas,Las Vegas Strip Circuit,Las Vegas,United States,36.1147,-115.1728,6.201,street
+22,yas_marina,Yas Marina Circuit,Abu Dhabi,United Arab Emirates,24.4672,54.6031,5.281,permanent

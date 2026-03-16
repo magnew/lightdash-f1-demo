@@ -1,0 +1,269 @@
+version: 2
+
+models:
+  - name: fct_race_results
+    description: "Enriched race results combining race, driver, constructor, circuit, qualifying, and pit stop data"
+    meta:
+      joins:
+        - join: stg_circuits
+          sql_on: "${fct_race_results.circuit_id} = ${stg_circuits.circuit_id}"
+    columns:
+      - name: result_id
+        description: "Unique result identifier"
+        tests:
+          - unique
+          - not_null
+      - name: race_id
+        description: "Race identifier"
+      - name: season
+        description: "Season year"
+        meta:
+          dimension:
+            type: number
+      - name: round
+        description: "Round number in season"
+        meta:
+          dimension:
+            type: number
+      - name: race_name
+        description: "Official Grand Prix name"
+      - name: race_date
+        description: "Date of the race"
+        meta:
+          dimension:
+            type: date
+      - name: total_laps
+        description: "Total laps in the race"
+        meta:
+          dimension:
+            type: number
+      - name: circuit_id
+        description: "Circuit identifier"
+      - name: circuit_name
+        description: "Name of the circuit"
+      - name: city
+        description: "City of the circuit"
+      - name: country
+        description: "Country of the circuit"
+      - name: latitude
+        description: "Circuit latitude for map visualization"
+        meta:
+          dimension:
+            type: number
+      - name: longitude
+        description: "Circuit longitude for map visualization"
+        meta:
+          dimension:
+            type: number
+      - name: circuit_length_km
+        description: "Circuit length in kilometers"
+        meta:
+          dimension:
+            type: number
+      - name: circuit_type
+        description: "Type of circuit (permanent or street)"
+      - name: driver_id
+        description: "Driver identifier"
+      - name: driver_name
+        description: "Full name of the driver"
+      - name: driver_nationality
+        description: "Driver's nationality"
+      - name: driver_number
+        description: "Driver's racing number"
+        meta:
+          dimension:
+            type: number
+      - name: driver_age
+        description: "Driver's age"
+        meta:
+          dimension:
+            type: number
+      - name: constructor_id
+        description: "Constructor identifier"
+      - name: constructor_name
+        description: "Team name"
+      - name: constructor_nationality
+        description: "Team's nationality"
+      - name: engine_manufacturer
+        description: "Engine supplier"
+      - name: grid_position
+        description: "Starting grid position"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            average_grid_position:
+              type: average
+              label: "Avg Grid Position"
+              round: 1
+      - name: finish_position
+        description: "Finishing position"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            average_finish_position:
+              type: average
+              label: "Avg Finish Position"
+              round: 1
+            best_finish:
+              type: min
+              label: "Best Finish"
+      - name: points
+        description: "Championship points scored"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            total_points:
+              type: sum
+              label: "Total Points"
+            average_points:
+              type: average
+              label: "Avg Points per Race"
+              round: 1
+      - name: status
+        description: "Race finish status"
+      - name: laps_completed
+        description: "Number of laps completed"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            total_laps_completed:
+              type: sum
+              label: "Total Laps Completed"
+      - name: fastest_lap_time_ms
+        description: "Fastest lap time in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+          metrics:
+            best_fastest_lap:
+              type: min
+              label: "Best Fastest Lap (ms)"
+      - name: fastest_lap_time_formatted
+        description: "Fastest lap time as M:SS.mmm"
+      - name: gap_to_leader_ms
+        description: "Gap to the race leader in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+      - name: gap_display
+        description: "Human-readable gap to leader"
+      - name: is_winner
+        description: "Whether the driver won the race"
+        meta:
+          dimension:
+            type: boolean
+          metrics:
+            total_wins:
+              type: sum
+              label: "Wins"
+      - name: is_podium
+        description: "Whether the driver finished on the podium (P1-P3)"
+        meta:
+          dimension:
+            type: boolean
+          metrics:
+            total_podiums:
+              type: sum
+              label: "Podiums"
+      - name: is_points_finish
+        description: "Whether the driver finished in points (P1-P10)"
+        meta:
+          dimension:
+            type: boolean
+          metrics:
+            total_points_finishes:
+              type: sum
+              label: "Points Finishes"
+      - name: is_dnf
+        description: "Whether the driver did not finish"
+        meta:
+          dimension:
+            type: boolean
+          metrics:
+            total_dnfs:
+              type: sum
+              label: "DNFs"
+      - name: positions_gained
+        description: "Positions gained from grid to finish (positive = gained, negative = lost)"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            avg_positions_gained:
+              type: average
+              label: "Avg Positions Gained"
+              round: 1
+      - name: q1_time_ms
+        description: "Q1 qualifying time in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+      - name: q2_time_ms
+        description: "Q2 qualifying time in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+      - name: q3_time_ms
+        description: "Q3 qualifying time in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+      - name: best_qualifying_time_ms
+        description: "Best qualifying lap time"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+      - name: qualifying_session
+        description: "Session in which driver was eliminated (Q1/Q2/Q3)"
+      - name: num_pit_stops
+        description: "Number of pit stops in the race"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            avg_pit_stops:
+              type: average
+              label: "Avg Pit Stops per Race"
+              round: 1
+      - name: total_pit_time_ms
+        description: "Total time spent in pit lane in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+      - name: fastest_pit_stop_ms
+        description: "Fastest individual pit stop in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+          metrics:
+            best_pit_stop:
+              type: min
+              label: "Best Pit Stop (ms)"
+      - name: slowest_pit_stop_ms
+        description: "Slowest individual pit stop in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+      - name: distance_completed_km
+        description: "Total distance completed in km"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            total_distance_km:
+              type: sum
+              label: "Total Distance (km)"
+              round: 1

@@ -1,0 +1,16 @@
+config:
+  send_anonymous_usage_stats: false
+
+f1_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5433
+      user: postgres
+      pass: password
+      dbname: postgres
+      threads: 4
+      sslmode: disable
+      schema: f1

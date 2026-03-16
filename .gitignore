@@ -1,0 +1,9 @@
+target/
+dbt_packages/
+dbt_modules/
+logs/
+dbt/target/
+dbt/dbt_packages/
+dbt/dbt_modules/
+dbt/logs/
+scripts/__pycache__/

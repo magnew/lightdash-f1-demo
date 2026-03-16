@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: dim_driver_standings
+    description: "Driver championship standings with career statistics for the 2023 season"
+    columns:
+      - name: driver_id
+        description: "Unique driver identifier"
+        tests:
+          - unique
+          - not_null
+      - name: driver_name
+        description: "Full name of the driver"
+      - name: driver_number
+        description: "Racing number"
+        meta:
+          dimension:
+            type: number
+      - name: nationality
+        description: "Driver's nationality"
+      - name: date_of_birth
+        description: "Date of birth"
+        meta:
+          dimension:
+            type: date
+      - name: age
+        description: "Current age"
+        meta:
+          dimension:
+            type: number
+      - name: team
+        description: "Constructor/team name"
+      - name: engine_manufacturer
+        description: "Engine supplier"
+      - name: championship_position
+        description: "Final championship position"
+        meta:
+          dimension:
+            type: number
+      - name: total_points
+        description: "Total championship points"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            sum_total_points:
+              type: sum
+              label: "Total Points"
+      - name: races_entered
+        description: "Number of races entered"
+        meta:
+          dimension:
+            type: number
+      - name: wins
+        description: "Number of race wins"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            sum_wins:
+              type: sum
+              label: "Total Wins"
+      - name: podiums
+        description: "Number of podium finishes"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            sum_podiums:
+              type: sum
+              label: "Total Podiums"
+      - name: p1_count
+        description: "Number of 1st place finishes"
+        meta:
+          dimension:
+            type: number
+      - name: p2_count
+        description: "Number of 2nd place finishes"
+        meta:
+          dimension:
+            type: number
+      - name: p3_count
+        description: "Number of 3rd place finishes"
+        meta:
+          dimension:
+            type: number
+      - name: points_finishes
+        description: "Number of points finishes (P1-P10)"
+        meta:
+          dimension:
+            type: number
+      - name: dnfs
+        description: "Number of retirements"
+        meta:
+          dimension:
+            type: number
+      - name: avg_grid_position
+        description: "Average starting position"
+        meta:
+          dimension:
+            type: number
+      - name: avg_finish_position
+        description: "Average finishing position"
+        meta:
+          dimension:
+            type: number
+      - name: avg_positions_gained
+        description: "Average positions gained per race"
+        meta:
+          dimension:
+            type: number
+      - name: avg_points_per_race
+        description: "Average points scored per race"
+        meta:
+          dimension:
+            type: number
+      - name: podium_percentage
+        description: "Percentage of races finishing on podium"
+        meta:
+          dimension:
+            type: number
+      - name: dnf_percentage
+        description: "Percentage of races with DNF"
+        meta:
+          dimension:
+            type: number
+      - name: best_fastest_lap_ms
+        description: "Best fastest lap across all races (ms)"
+        meta:
+          dimension:
+            type: number
+            hidden: true

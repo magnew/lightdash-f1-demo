@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: fct_pit_stop_analysis
+    description: "Detailed pit stop analysis with driver, team, and race context"
+    columns:
+      - name: pit_stop_id
+        description: "Unique pit stop identifier"
+        tests:
+          - unique
+          - not_null
+      - name: race_id
+        description: "Race identifier"
+      - name: race_name
+        description: "Grand Prix name"
+      - name: race_date
+        description: "Date of the race"
+        meta:
+          dimension:
+            type: date
+      - name: round
+        description: "Round number"
+        meta:
+          dimension:
+            type: number
+      - name: circuit_name
+        description: "Name of the circuit"
+      - name: country
+        description: "Country of the circuit"
+      - name: driver_id
+        description: "Driver identifier"
+      - name: driver_name
+        description: "Full name of the driver"
+      - name: driver_number
+        description: "Racing number"
+        meta:
+          dimension:
+            type: number
+      - name: team
+        description: "Constructor/team name"
+      - name: stop_number
+        description: "Which pit stop for this driver (1st, 2nd, etc.)"
+        meta:
+          dimension:
+            type: number
+      - name: lap
+        description: "Lap on which the pit stop occurred"
+        meta:
+          dimension:
+            type: number
+      - name: pit_stop_duration_ms
+        description: "Pit stop duration in milliseconds"
+        meta:
+          dimension:
+            type: number
+            hidden: true
+          metrics:
+            avg_pit_stop_duration_ms:
+              type: average
+              label: "Avg Pit Stop Duration (ms)"
+              round: 0
+            fastest_pit_stop_ms:
+              type: min
+              label: "Fastest Pit Stop (ms)"
+            slowest_pit_stop_ms:
+              type: max
+              label: "Slowest Pit Stop (ms)"
+      - name: pit_stop_duration_seconds
+        description: "Pit stop duration in seconds"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            avg_pit_stop_seconds:
+              type: average
+              label: "Avg Pit Stop (seconds)"
+              round: 2
+            fastest_pit_stop_seconds:
+              type: min
+              label: "Fastest Pit Stop (seconds)"
+      - name: pit_stop_category
+        description: "Speed category (Fast/Normal/Slow/Disaster)"
+      - name: race_progress_pct
+        description: "Percentage of race completed when stop occurred"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            avg_stop_timing_pct:
+              type: average
+              label: "Avg Stop Timing (% of race)"
+              round: 1

@@ -1,0 +1,11 @@
+constructor_id,constructor_ref,constructor_name,nationality,engine_manufacturer
+1,red_bull,Red Bull Racing,Austrian,Honda RBPT
+2,mercedes,Mercedes-AMG Petronas,German,Mercedes
+3,ferrari,Scuderia Ferrari,Italian,Ferrari
+4,mclaren,McLaren,British,Mercedes
+5,aston_martin,Aston Martin,British,Mercedes
+6,alpine,Alpine,French,Renault
+7,alphatauri,AlphaTauri,Italian,Honda RBPT
+8,alfa_romeo,Alfa Romeo,Swiss,Ferrari
+9,haas,Haas,American,Ferrari
+10,williams,Williams,British,Mercedes
